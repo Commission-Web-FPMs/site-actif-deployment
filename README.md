@@ -13,8 +13,9 @@ Le mode de validation interdit les effets externes. Le domaine historique
 n’est jamais configuré par ce chart. MAIN exige aussi le contrôle d’accès
 de recette. Les volumes persistants ne sont pas supprimés par ce chart.
 
-Pour contrôler un rendu local, utiliser un SHA d’image déjà publié.
+Pour contrôler un rendu local, récupérer image.yaml de la branche images-develop.
+Les deux empreintes SHA-256 sont obligatoires.
 
 ```sh
-helm template site-actif-dev . -n site-actif-dev --set-string image.tag="$SHA" --set hostname=actif-dev.web.magellan.fpms.ac.be
+helm template site-actif-dev . -n site-actif-dev -f image.yaml --set hostname=actif-dev.web.magellan.fpms.ac.be
 ```
