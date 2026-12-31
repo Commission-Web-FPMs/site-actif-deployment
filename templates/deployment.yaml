@@ -27,6 +27,24 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
+      {{- if $api }}
+      # MySQL uses local storage. Keep the two stateless APIs off the storage
+      # node and apart when capacity allows. Never block recovery on placement.
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels: {app: mysql}
+            - weight: 70
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                namespaces: [site-actif-dev, site-actif-main]
+                labelSelector:
+                  matchLabels: {app: backend}
+      {{- end }}
       securityContext:
         runAsNonRoot: true
         runAsUser: {{ ternary 10001 101 $api }}
