@@ -14,6 +14,15 @@ env:
     value: {{ .Release.Namespace | quote }}
   - name: ACTIF_VALIDATION
     value: "true"
+  - name: ACTIF_PUBLIC_LIVE
+    value: "true"
+  {{- if .Values.reviewDatabase }}
+  {{- if or (ne .Release.Namespace "site-actif-main") (not (regexMatch "^actif_review_[0-9]{8}$" .Values.reviewDatabase)) }}
+    {{- fail "Only a dedicated review copy is permitted on MAIN" }}
+  {{- end }}
+  - name: ACTIF_REVIEW_DATABASE
+    value: {{ .Values.reviewDatabase | quote }}
+  {{- end }}
   - name: MAIL_SUPPRESS_SEND
     value: "true"
   {{- if eq .Chart.Name "site-cap" }}

@@ -40,7 +40,7 @@ spec:
         - name: data
           persistentVolumeClaim: {claimName: uploads}
         {{- end }}
-      {{- if $api }}
+      {{- if and $api (not $.Values.reviewDatabase) }}
       initContainers:
         - name: check-schema
           image: {{ $image }}

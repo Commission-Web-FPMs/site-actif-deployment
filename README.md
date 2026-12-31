@@ -19,3 +19,11 @@ Les deux empreintes SHA-256 sont obligatoires.
 ```sh
 helm template site-actif-dev . -n site-actif-dev -f image.yaml --set hostname=actif-dev.web.magellan.fpms.ac.be
 ```
+
+Les hôtes temporaires affichent l'état courant des postes en lecture seule
+depuis le domaine historique. Ce relais est limité à la phase de migration.
+En MAIN uniquement, définir reviewDatabase avec le nom de la copie contrôlée
+après restauration et vérification des droits en lecture seule. Cette option
+désactive le peuplement initial. La sonde de disponibilité vérifie les tables
+avant la mise en service. Ne pas basculer le domaine avant le retrait du
+relais et la validation de la collecte définitive.
