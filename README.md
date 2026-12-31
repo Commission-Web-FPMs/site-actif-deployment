@@ -27,3 +27,13 @@ après restauration et vérification des droits en lecture seule. Cette option
 désactive le peuplement initial. La sonde de disponibilité vérifie les tables
 avant la mise en service. Ne pas basculer le domaine avant le retrait du
 relais et la validation de la collecte définitive.
+
+## Disponibilité de la partie statique
+
+Deux réplicas d’une version du frontend occupent des nœuds distincts.
+Le changement d’image conserve les réplicas prêts jusqu’à la disponibilité
+des nouveaux. La préférence évite le primaire PostgreSQL quand la capacité
+le permet. Contrôler les nœuds et les EndpointSlices après chaque livraison.
+L’API conserve un seul réplica. Une réponse de la page HTML ne suffit pas
+pour établir la disponibilité du service. Vérifier également l’API,
+l’accès à la base et la redirection de connexion.
